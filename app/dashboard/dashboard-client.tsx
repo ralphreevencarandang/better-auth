@@ -12,13 +12,16 @@ export default function DashboardClientPage({session} : {session : Session}) {
 
   // Redirect to auth if not authenticated
 
+  if(session.user){
+    console.log(session.user);
+    
+  }
+
 
 
   const handleSignOut = async () => {
     const result = await signout();
     router.push('/auth')
-
-
   };
 
   return (
@@ -41,7 +44,7 @@ export default function DashboardClientPage({session} : {session : Session}) {
                   <img
                     className="h-10 w-10 rounded-full"
                     src={ 
-                      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+                      session.user.image as string
                     }
                   />
                   <div className="text-sm">

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signin, signup } from "@/lib/actions/auth-actions";
+import { signin, signup, signinSocial } from "@/lib/actions/auth-actions";
 
 
 export default function AuthClientPage() {
@@ -16,13 +16,14 @@ export default function AuthClientPage() {
   const searchParams = useSearchParams();
 
   // Get callback URL from search params (set by middleware)
-
+  
   const handleSocialAuth = async (provider: "google" | "github") => {
     setIsLoading(true);
     setError("");
 
     try {
-      console.log("Logged in with", provider);
+      await signinSocial(provider);
+
     } catch (err) {
       setError(
         `Error authenticating with ${provider}: ${
@@ -44,22 +45,16 @@ export default function AuthClientPage() {
         console.log('Sign in trigger');
         
         const result = await signin(email, password)
-
         if(!result.user){
           setError('Invalid username or password')
         }
-        console.log("Signed in");
         
       } else {
-        console.log('Sign up trigger');
 
         const result = await signup(email, password, name)
-
         if(!result.user){
           setError('Failed to create an account')
         }
-        console.log("Signed in");
-        console.log("Signed up");
       }
     } catch (err) {
       setError(

@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// get the type of the session matic
 type Session = typeof auth.$Infer.Session;
 
 export default function Navigation( {session } : {session : Session | null}) {

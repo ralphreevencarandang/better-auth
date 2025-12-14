@@ -14,12 +14,12 @@ export const auth = betterAuth({
     // 
     socialProviders: {
         github: {
-            clientId: "",
-            clientSecret: ""
+            clientId: process.env.GITHUB_CLIENT_ID as string,
+            clientSecret: process.env.GITHUB_SECRET as string
         },
         google: {
-            clientId: "",
-            clientSecret: ""
+            clientId: process.env.GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.GOOGLE_SECRET as string
         },
         
     },
